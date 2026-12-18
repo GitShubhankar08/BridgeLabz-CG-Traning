@@ -23,7 +23,5 @@ public class Day1_Q01{
         System.out.printf("Cess (4%%)      : Rs %.2f%n", cess);
         System.out.printf("Total Tax      : Rs %.2f%n", totalTax);
         System.out.printf("Net Take-Home  : Rs %.2f%n", netIncome);
-
-        sc.close();
     }
 }
