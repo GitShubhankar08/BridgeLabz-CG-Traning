@@ -185,7 +185,6 @@ public class Day01_Q04 {
         System.out.printf("Smaller Hand Angle at %d:%02d -> %.1f degrees%n",
                           hour, minute, angle);
 
-        sc.close();
     }
 }
 
