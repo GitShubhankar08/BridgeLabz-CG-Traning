@@ -80,7 +80,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
 
         System.out.print("Enter Room Type (S/D/U): ");
-        char room = sc.next().charAt(0);
+        char room = sc.next();
 
         System.out.print("Enter Number of Nights: ");
         int nights = sc.nextInt();
