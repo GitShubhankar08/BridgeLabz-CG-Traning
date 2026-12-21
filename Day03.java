@@ -4,7 +4,7 @@ public class Day03 {
     public static void man(String[] args) {
         Scanner sc=new Scanner(System.in);
         System.out.println("Enter Season :");
-        char season=sc.next().charAt(0);
+        char season=sc.next();
         System.out.println("temprature Outside:");
         int temp=sc.nextInt();
         if(season=='S'){
