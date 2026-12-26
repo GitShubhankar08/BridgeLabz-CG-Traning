@@ -185,3 +185,73 @@ public class PascalTriangle {
         }
     }
 }
+// Q05 Daily prrofit max unbroken streak total
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[] profit=new int[n];
+        for(int i=0;i<n;i++){
+            profit[i]=sc.nextInt();
+        }
+     
+
+        int currentSum = profit[0];
+        int maxSum = profit[0];
+
+        for (int i = 1; i < profit.length; i++) {
+
+            currentSum = Math.max(profit[i], currentSum + profit[i]);
+
+            maxSum = Math.max(maxSum, currentSum);
+        }
+
+        System.out.println("Best Unbroken Streak Total: " + maxSum);
+    }
+}
+//Q06 Grid Row-Zero Cleaner (Without Chain Reaction)
+import java.util.Scanner;
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int[][] grid = new int[3][3];
+        boolean[] zeroRow = new boolean[3];
+        boolean[] zeroCol = new boolean[3];
+
+        System.out.println("Enter 9 elements of the grid:");
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                grid[i][j] = sc.nextInt();
+            }
+        }
+
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (grid[i][j] == 0) {
+                    zeroRow[i] = true;
+                    zeroCol[j] = true;
+                }
+            }
+        }
+
+        // Update the marked rows and columns
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (zeroRow[i] || zeroCol[j]) {
+                    grid[i][j] = 0;
+                }
+            }
+        }
+
+        for (int i = 0; i < 3; i++) {
+            System.out.println(Arrays.toString(grid[i]));
+        }
+
+        sc.close();
+    }
+}
