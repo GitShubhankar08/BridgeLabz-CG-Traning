@@ -255,3 +255,52 @@ public class Main {
         sc.close();
     }
 }
+//Q07 buy and sell stocks
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of trading days: ");
+        int days = sc.nextInt();
+        int[] prices = new int[days];
+
+        System.out.println("Enter daily stock prices:");
+
+        for (int i = 0; i < days; i++) {
+            prices[i] = sc.nextInt();
+        }
+
+        int lowestPrice = prices[0];
+        int bestProfit = 0;
+        int buyPrice = 0;
+        int sellPrice = 0;
+
+        for (int i = 1; i < days; i++) {
+
+            int currentPrice = prices[i];
+            int profit = currentPrice - lowestPrice;
+
+            if (profit > bestProfit) {
+                bestProfit = profit;
+                buyPrice = lowestPrice;
+                sellPrice = currentPrice;
+            }
+
+            if (currentPrice < lowestPrice) {
+                lowestPrice = currentPrice;
+            }
+        }
+
+        if (bestProfit > 0) {
+            System.out.println("Best Trade Profit: Rs " + bestProfit
+                    + " (Buy @ Rs " + buyPrice
+                    + ", Sell @ Rs " + sellPrice + ")");
+        } else {
+            System.out.println("Best Trade Profit: Rs 0 (No profitable trade)");
+        }
+
+    }
+}
